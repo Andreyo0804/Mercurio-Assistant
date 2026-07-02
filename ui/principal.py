@@ -1,6 +1,7 @@
-import customtkinter as ctk
 import json
-import os
+import customtkinter as ctk
+
+from ui.views.inicio import VistaInicio
 
 
 class VentanaPrincipal(ctk.CTk):
@@ -12,24 +13,35 @@ class VentanaPrincipal(ctk.CTk):
 
         self.title(f"Mercurio Assistant {self.version}")
         self.geometry("1200x700")
+        self.minsize(1100, 650)
 
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
         self.crear_menu()
-        self.crear_inicio()
+        self.crear_panel()
+
+        self.mostrar_inicio()
+
+    # =====================================================
+    # CONFIGURACIÓN
+    # =====================================================
 
     def cargar_configuracion(self):
 
-        with open("config.json", "r", encoding="utf8") as f:
-            config = json.load(f)
+        with open("config.json", "r", encoding="utf8") as archivo:
+            config = json.load(archivo)
 
         self.version = config["version"]
         self.consultor = config["consultor"]
 
+    # =====================================================
+    # MENÚ
+    # =====================================================
+
     def crear_menu(self):
 
-        self.menu = ctk.CTkFrame(self, width=250)
+        self.menu = ctk.CTkFrame(self, width=220)
 
         self.menu.grid(row=0, column=0, sticky="ns")
 
@@ -41,76 +53,129 @@ class VentanaPrincipal(ctk.CTk):
 
         titulo.pack(pady=(30, 5))
 
-        subtitulo = ctk.CTkLabel(
+        version = ctk.CTkLabel(
             self.menu,
             text=self.version
         )
 
-        subtitulo.pack(pady=(0, 25))
+        version.pack(pady=(0, 25))
 
         botones = [
 
-            "📋 Registro Actividades",
+            ("📋 Registro Actividades", self.mostrar_registro),
 
-            "📄 Cobros",
+            ("📄 Cobros", self.no_disponible),
 
-            "🗄 SQL",
+            ("🗄 SQL", self.no_disponible),
 
-            "📊 Reportes",
+            ("📊 Reportes", self.no_disponible),
 
-            "⚙ Configuración"
+            ("⚙ Configuración", self.no_disponible)
 
         ]
 
-        for texto in botones:
+        for texto, comando in botones:
 
             boton = ctk.CTkButton(
+
                 self.menu,
+
                 text=texto,
-                width=200
+
+                width=190,
+
+                command=comando
+
             )
 
             boton.pack(pady=10)
 
-    def crear_inicio(self):
+    # =====================================================
+    # PANEL PRINCIPAL
+    # =====================================================
+
+    def crear_panel(self):
 
         self.panel = ctk.CTkFrame(self)
 
-        self.panel.grid(row=0, column=1, sticky="nsew", padx=20, pady=20)
+        self.panel.grid(
+            row=0,
+            column=1,
+            sticky="nsew",
+            padx=20,
+            pady=20
+        )
 
-        bienvenida = ctk.CTkLabel(
+    # =====================================================
+    # UTILIDADES
+    # =====================================================
+
+    def limpiar_panel(self):
+
+        for widget in self.panel.winfo_children():
+
+            widget.destroy()
+
+    # =====================================================
+    # VISTAS
+    # =====================================================
+
+    def mostrar_inicio(self):
+
+        self.limpiar_panel()
+
+        VistaInicio(
+            self.panel,
+            self.consultor
+        )
+
+    def mostrar_registro(self):
+
+        self.limpiar_panel()
+
+        titulo = ctk.CTkLabel(
 
             self.panel,
 
-            text=f"Bienvenido\n\n{self.consultor}",
+            text="📋 Registro Diario de Actividades",
 
             font=("Segoe UI", 28, "bold")
 
         )
 
-        bienvenida.pack(pady=60)
+        titulo.pack(pady=40)
 
         texto = ctk.CTkLabel(
 
             self.panel,
 
             text="""
-Mercurio Assistant
 
-Centro de automatización de procesos
+Este será el primer módulo funcional.
 
-ENEL
-JEP
-Google Sheets
-SQL
-Cobros
-Informativas
+Aquí aparecerán automáticamente las actividades
+leídas desde actividades.json.
+
 """,
-
-            justify="center",
 
             font=("Segoe UI",18)
 
         )
 
         texto.pack()
+
+    def no_disponible(self):
+
+        self.limpiar_panel()
+
+        titulo = ctk.CTkLabel(
+
+            self.panel,
+
+            text="🚧 Módulo en desarrollo",
+
+            font=("Segoe UI",28,"bold")
+
+        )
+
+        titulo.pack(expand=True)
