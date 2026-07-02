@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "cliente": "ENEL",
+        "nombre": "Reporte diario de cartas firmadas",
+        "descripcion": "Generacion de reporte diario de cartas firmadas",
+        "duracion": 85,
+        "tipo": "normal"
+    },
+    {
+        "id": 2,
+        "cliente": "ENEL",
+        "nombre": "Traslado de radicados",
+        "descripcion": "Validacion y traslado de radicados",
+        "duracion": 40,
+        "tipo": "normal"
+    },
+    {
+        "id": 3,
+        "cliente": "ENEL",
+        "nombre": "Reportes CNR",
+        "descripcion": "Generacion de reportes GRIDS",
+        "duracion": 70,
+        "tipo": "normal"
+    },
+    {
+        "id": 4,
+        "cliente": "ENEL",
+        "nombre": "IMAC Activación Usuarios",
+        "descripcion": "Activación de usuarios",
+        "duracion": 15,
+        "tipo": "por_usuario"
+    },
+    {
+        "id": 5,
+        "cliente": "JEP",
+        "nombre": "Creación de Radicados",
+        "descripcion": "Creación de radicados en BD",
+        "duracion": 80,
+        "tipo": "normal"
+    },
+    {
+        "id": 6,
+        "cliente": "JEP",
+        "nombre": "Inclusión de Imágenes",
+        "descripcion": "Inclusión de imágenes",
+        "duracion": 90,
+        "tipo": "normal"
+    }
+]

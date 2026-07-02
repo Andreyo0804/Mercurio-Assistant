@@ -1,0 +1,18 @@
+{
+    "version": "1.0.0-alpha",
+    "consultor": "GIOVANNI ANDRES POSADA MORALES",
+
+    "clientes": {
+        "enel": "ENEL",
+        "jep": "JURISDICCIÓN ESPECIAL PARA LA PAZ (JEP CONTI)"
+    },
+
+    "actividad_fija": "SOPORTE FUNCIONAL - BASE DE DATOS",
+
+    "hora_inicio_enel": "08:00",
+    "hora_inicio_jep": "14:00",
+
+    "google_sheet": {
+        "url": "https://docs.google.com/spreadsheets/d/1C-JfntgYTdyHGzLvuafiQXkqVOX3sYKcUqUDtH5hU_c/edit"
+    }
+}
