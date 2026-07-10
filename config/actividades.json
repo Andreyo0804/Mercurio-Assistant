@@ -1,0 +1,342 @@
+{
+  "version": "1.0.0",
+  "actividad_fija": "OPERACIONES TÉCNICAS - BASE DE DATOS",
+  "clientes": [
+    {
+      "id": "ENEL",
+      "nombre": "ENEL",
+      "hora_inicio": "08:00",
+      "hora_fin": "12:00",
+      "color": "#F39C12",
+      "icono": "⚡",
+      "orden": 1
+    },
+    {
+      "id": "JEP",
+      "nombre": "JURISDICCIÓN ESPECIAL PARA LA PAZ - CONTI",
+      "hora_inicio": "14:00",
+      "hora_fin": "18:00",
+      "color": "#2980B9",
+      "icono": "⚖️",
+      "orden": 2
+    }
+  ],
+  "categorias": [
+    {
+      "id": "REPORTES",
+      "nombre": "Reportes"
+    },
+    {
+      "id": "OPERACION",
+      "nombre": "Operación"
+    },
+    {
+      "id": "IMAC",
+      "nombre": "IMAC"
+    },
+    {
+      "id": "JEP",
+      "nombre": "JEP"
+    }
+  ],
+  "actividades": [
+    {
+      "id": 1,
+      "cliente": "ENEL",
+      "categoria": "REPORTES",
+      "nombre": "Reporte diario cartas firmadas",
+      "descripcion": "Generacion de reporte diario de cartas firmadas, copia masiva de imagenes y envío por correo de reporte generado",
+      "duracion": 85,
+      "tipo": "normal",
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": 2,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Reunión gestoría contrato",
+      "descripcion": "Reunion con gestoria de contrato",
+      "duracion": 45,
+      "tipo": "normal",
+      "orden": 2,
+      "activo": true
+    },
+    {
+      "id": 3,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Traslado de radicados",
+      "descripcion": "Validacion de cartas temporales, solicitud de cartas pendientes a usuario, traslado de radicados a bandeja de firma, documentacion y cierre de ticket en Service Now",
+      "duracion": 40,
+      "tipo": "normal",
+      "orden": 3,
+      "activo": true
+    },
+    {
+      "id": 4,
+      "cliente": "ENEL",
+      "categoria": "REPORTES",
+      "nombre": "Reportes CNR",
+      "descripcion": "Generacion de reporte Cartas Cobros Comerciales, copia masiva de imagenes, documentacion y cierre de ticket en Service Now",
+      "duracion": 70,
+      "tipo": "normal",
+      "orden": 4,
+      "activo": true
+    },
+    {
+      "id": 5,
+      "cliente": "ENEL",
+      "categoria": "REPORTES",
+      "nombre": "Reportes CNR",
+      "descripcion": "Generacion de reporte Cartas Informativas, copia masiva de imagenes, documentacion y cierre de ticket en Service Now",
+      "duracion": 70,
+      "tipo": "normal",
+      "orden": 5,
+      "activo": true
+    },
+    {
+      "id": 6,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Avance bandeja firma",
+      "descripcion": "Validacion de bandeja de firma B2C, avance de comunicaciones a siguiente paso por falla en integracion con SalesForce , comunicacion con usuario para informar del proceso realizado y documentacion y cierre de ticket en Service Now",
+      "duracion": 45,
+      "tipo": "normal",
+      "orden": 6,
+      "activo": true
+    },
+    {
+      "id": 7,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Validación servidores",
+      "descripcion": "Validacion estado de servidores, revision de performance de DD",
+      "duracion": 45,
+      "tipo": "normal",
+      "orden": 7,
+      "activo": true
+    },
+    {
+      "id": 8,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Suplencia",
+      "descripcion": "Programacion de suplencia, traslado de radicados, informacion a usuario por correo, documentacion y cierre de ticket en Service Now",
+      "duracion": 25,
+      "tipo": "normal",
+      "orden": 8,
+      "activo": true
+    },
+    {
+      "id": 9,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Auditoría de imágenes",
+      "descripcion": "Validacion de imagen en el fileserver, descargue y cargue de acta de notificacion electronica desde Certicamara hacia Mercurio, documentacion y cierre de ticket en Service Now",
+      "duracion": 35,
+      "tipo": "normal",
+      "orden": 9,
+      "activo": true
+    },
+    {
+      "id": 10,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Solicitud Request SWF",
+      "descripcion": "Generacion de ticket interno para solicitud de request a SWF con el fin de actualizar informacion en SalesForce, envio por correo al desarrollador de solicitud creada, documentacion y cierre de ticket en Service Now",
+      "duracion": 40,
+      "tipo": "normal",
+      "orden": 10,
+      "activo": true
+    },
+    {
+      "id": 11,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Incidencia fuera de horario",
+      "descripcion": "Atencion de incidencia fuera de horario laboral, envio de correo con evidencias de ajuste, documentacion y cierre de ticket en Service Now",
+      "duracion": 40,
+      "tipo": "normal",
+      "orden": 11,
+      "activo": true
+    },
+    {
+      "id": 12,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Cambio de imagen",
+      "descripcion": "Asociacion de radicados, cambios de imagen, documentacion y cierre de ticket en Service Now",
+      "duracion": 35,
+      "tipo": "normal",
+      "orden": 12,
+      "activo": true
+    },
+    {
+      "id": 13,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Soporte por correo",
+      "descripcion": "Atencion de soporte en correo y contestacion a usuarios",
+      "duracion": 25,
+      "tipo": "normal",
+      "orden": 13,
+      "activo": true
+    },
+    {
+      "id": 14,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Finalizacion de radicados",
+      "descripcion": "Validacion de radicados en bandeja de usuario, actualizacion delestado por base de datos, documentacion y cierre de ticket en Service Now",
+      "duracion": 25,
+      "tipo": "normal",
+      "orden": 14,
+      "activo": true
+    },
+    {
+      "id": 15,
+      "cliente": "ENEL",
+      "categoria": "OPERACION",
+      "nombre": "Creacion de radicados",
+      "descripcion": "Creacion de radicados reservados, asociacion de imagenes,cargue de imagenes a fileserver, documentacion y cierre de ticket en Service Now",
+      "duracion": 25,
+      "tipo": "normal",
+      "orden": 15,
+      "activo": true
+    },
+    {
+      "id": 16,
+      "cliente": "ENEL",
+      "categoria": "IMAC",
+      "nombre": "Activación de usuarios",
+      "descripcion": "Activacion de usuarios, documentacion y cierre de ticket en Service Now",
+      "duracion": 15,
+      "tipo": "por_usuario",
+      "orden": 16,
+      "activo": true
+    },
+    {
+      "id": 17,
+      "cliente": "ENEL",
+      "categoria": "IMAC",
+      "nombre": "Desactivación de usuarios",
+      "descripcion": "Desactivacion de usuarios, documentacion y cierre de ticket en Service Now",
+      "duracion": 8,
+      "tipo": "por_usuario",
+      "orden": 17,
+      "activo": true
+    },
+    {
+      "id": 18,
+      "cliente": "ENEL",
+      "categoria": "IMAC",
+      "nombre": "Reset Password",
+      "descripcion": "Reset password, documentacion y cierre de ticket en Service Now",
+      "duracion": 8,
+      "tipo": "por_usuario",
+      "orden": 18,
+      "activo": true
+    },
+    {
+      "id": 19,
+      "cliente": "ENEL",
+      "categoria": "IMAC",
+      "nombre": "Creacion de usuarios",
+      "descripcion": "Crecion de usuarios, asignacion de permisos, documentacion y cierre de ticket en Service Now",
+      "duracion": 8,
+      "tipo": "por_usuario",
+      "orden": 19,
+      "activo": true
+    },
+    {
+      "id": 20,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Creación de radicados",
+      "descripcion": "Reserva de radicados, creacion de radicados en BD, generacion de archivo con informacion de masiva para cargue en BD, socializacion con usuario, documentacion y cierre de ticket en Mati",
+      "duracion": 80,
+      "tipo": "normal",
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": 21,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Inclusión de imágenes",
+      "descripcion": "Inclusion de imagenes en el FileServer, actualizacion de descripcion y observaciones, asociacion de imagenes en BD, asociacion de radicados relacionados en BD, insercion de comentarios en BD, documentacion y cierre de ticket en Mati",
+      "duracion": 90,
+      "tipo": "normal",
+      "orden": 2,
+      "activo": true
+    },
+    {
+      "id": 22,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Inicio de ruta",
+      "descripcion": "Ajuste de formato de inicio de ruta, socializacion con usuarios internos para reparto, ejecucion de proceso de inicio de ruta masiva en Netbeans, documentacion y cierre de ticket en Mati",
+      "duracion": 95,
+      "tipo": "normal",
+      "orden": 3,
+      "activo": true
+    },
+    {
+      "id": 23,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Reporte expedientes",
+      "descripcion": "Apoyo a consultor con reporte de expedientes adicionandole cantidad de radicados por expediente y envio de reporte a consultor",
+      "duracion": 50,
+      "tipo": "normal",
+      "orden": 4,
+      "activo": true
+    },
+    {
+      "id": 24,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Reporte documentos pendientes",
+      "descripcion": "Apoyo a consultor con reporte de documentos pendientes en bandeja de radicacion, workflow y destinatarios por dependencia, envio de reporte a consultor",
+      "duracion": 75,
+      "tipo": "normal",
+      "orden": 5,
+      "activo": true
+    },
+    {
+      "id": 25,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Finalización radicados",
+      "descripcion": "Apoyo a consultor con finalizacion de radicados en bandejas pendientes, confirmacion de ejecucion de proceso al consultor",
+      "duracion": 15,
+      "tipo": "normal",
+      "orden": 6,
+      "activo": true
+    },
+    
+    {
+      "id": 26,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Modificacion de registros en BD",
+      "descripcion": "Apoyo a consultor con modificacion de registros en BD, confirmacion de ejecucion de proceso al consultor",
+      "duracion": 15,
+      "tipo": "normal",
+      "orden": 7,
+      "activo": true
+    },
+    {
+      "id": 27,
+      "cliente": "JEP",
+      "categoria": "JEP",
+      "nombre": "Disponibilidad",
+      "descripcion": "Disponibilidad para consultas, reportes y masivas",
+      "duracion": 60,
+      "tipo": "normal",
+      "orden": 8,
+      "activo": true
+    }
+  ]
+}

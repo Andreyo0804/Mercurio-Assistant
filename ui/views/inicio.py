@@ -1,57 +1,32 @@
 import customtkinter as ctk
 
 
-class VistaInicio(ctk.CTkFrame):
+class InicioView(ctk.CTkFrame):
 
-    def __init__(self, master, consultor):
+    def __init__(self, master):
 
         super().__init__(master)
 
-        self.pack(fill="both", expand=True)
+        self.master = master
+
+        self.crear()
+
+    def crear(self):
 
         titulo = ctk.CTkLabel(
             self,
-            text="Bienvenido",
+            text="Mercurio Assistant",
             font=("Segoe UI", 30, "bold")
         )
 
-        titulo.pack(pady=(40,20))
+        titulo.pack(pady=30)
 
-        nombre = ctk.CTkLabel(
+        boton = ctk.CTkButton(
             self,
-            text=consultor,
-            font=("Segoe UI",26,"bold")
+            text="📝 Registro Diario",
+            width=280,
+            height=45,
+            command=self.master.mostrar_registro
         )
 
-        nombre.pack(pady=20)
-
-        estado = ctk.CTkTextbox(
-            self,
-            width=700,
-            height=250
-        )
-
-        estado.pack(pady=30)
-
-        estado.insert("0.0",
-"""
-Mercurio Assistant
-
-✔ Proyecto iniciado
-
-Versión: 1.0.0-alpha
-
-Estado:
-
-✔ Google Sheets funcionando
-
-✔ Arquitectura creada
-
-✔ Interfaz iniciada
-
-Próximo módulo:
-
-Registro Diario de Actividades
-""")
-
-        estado.configure(state="disabled")
+        boton.pack(pady=30)

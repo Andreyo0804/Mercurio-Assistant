@@ -1,11 +1,17 @@
 import customtkinter as ctk
 
-from ui.principal import VentanaPrincipal
+from ui.main_window import MainWindow
 
-# Apariencia
-ctk.set_appearance_mode("dark")      # dark | light | system
-ctk.set_default_color_theme("blue")
+
+def main():
+
+    ctk.set_appearance_mode("System")
+    ctk.set_default_color_theme("blue")
+
+    app = MainWindow()
+
+    app.mainloop()
+
 
 if __name__ == "__main__":
-    app = VentanaPrincipal()
-    app.mainloop()
+    main()
