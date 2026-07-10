@@ -1,4 +1,5 @@
 import customtkinter as ctk
+from services.registro_service import RegistroService
 
 from datetime import datetime, timedelta
 
@@ -25,7 +26,7 @@ class RegistroView(ctk.CTkFrame):
 
         self.cards = []
 
-        self.registros_dia = []
+        self.registro_service = RegistroService()
 
         self.consultor = "GIOVANNI ANDRÉS POSADA MORALES"
 
@@ -229,75 +230,45 @@ class RegistroView(ctk.CTkFrame):
 
         cliente = self.combo_cliente.get()
 
-        datos = next(
-            c for c in self.controller.clientes
-            if c["nombre"] == cliente
-        )
-
-        hora = datetime.strptime(
-            datos["hora_inicio"],
-            "%H:%M"
-        )
-
-        # Continuar desde la última actividad del mismo cliente
-        registros_cliente = [
-            r for r in self.registros_dia
-            if r["cliente"] == cliente
-        ]
-
-        if registros_cliente:
-
-            hora = datetime.strptime(
-                registros_cliente[-1]["fin"],
-                "%H:%M"
-            )
-
+    # Agregar las actividades seleccionadas al servicio
         for card in self.cards:
 
             if not card.esta_seleccionada():
                 continue
 
-            minutos = card.obtener_duracion()
+            self.registro_service.agregar(
 
-            inicio = hora
+                cliente=cliente,
 
-            fin = inicio + timedelta(
-                minutes=minutos
-            )
-
-            registro = {
-
-                "cliente": cliente,
-
-                # Nombre corto para mostrar en pantalla
-                "nombre": card.actividad.nombre,
+                # Nombre corto para mostrar en el resumen
+                actividad=card.actividad.nombre,
 
                 # Descripción larga para Google Sheets
-                "actividad": card.actividad.descripcion,
+                descripcion=card.actividad.descripcion,
 
-                "inicio": inicio.strftime("%H:%M"),
+                duracion=card.obtener_duracion()
 
-                "fin": fin.strftime("%H:%M"),
+        )
 
-                "duracion": minutos
+        card.seleccionada.set(False)
 
-            }
+    # Recalcular horarios de todo el día
+        registros = self.registro_service.preparar(
+            self.controller.clientes
+    )
 
-            self.registros_dia.append(registro)
+    # Refrescar el panel completo
+        self.panel_resumen.limpiar()
 
+        for registro in registros:
             self.panel_resumen.agregar(registro)
-
-            hora = fin
-
-            # Desmarcar la actividad
-            card.seleccionada.set(False)
-    # ======================================================
+            
     # REGISTRAR EN GOOGLE SHEETS
     # ======================================================
 
     def registrar_google(self):
 
-        if not self.registros_dia:
+        if not self.registro_service.obtener():
 
             messagebox.showwarning(
                 "Mercurio Assistant",
@@ -309,7 +280,11 @@ class RegistroView(ctk.CTkFrame):
 
         fecha = self.fecha.get_date().strftime("%d/%m/%Y")
 
-        for r in self.registros_dia:
+        registros = self.registro_service.preparar(
+    self.controller.clientes
+)
+
+        for r in registros:
 
             filas.append([
                 self.consultor,
@@ -331,7 +306,7 @@ class RegistroView(ctk.CTkFrame):
             )
 
             # Limpiar datos del día
-            self.registros_dia.clear()
+            self.registro_service.limpiar()
 
             # Limpiar panel de resumen
             self.panel_resumen.limpiar()

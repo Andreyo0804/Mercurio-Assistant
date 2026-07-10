@@ -1,5 +1,7 @@
 import customtkinter as ctk
 
+from ui.widgets.registro_card import RegistroCard
+
 
 class ResumenPanel(ctk.CTkFrame):
 
@@ -9,6 +11,8 @@ class ResumenPanel(ctk.CTkFrame):
 
         self.registros = []
 
+        self.cards = []
+
         self.crear()
 
     # ---------------------------------------------------------
@@ -16,45 +20,70 @@ class ResumenPanel(ctk.CTkFrame):
     def crear(self):
 
         ctk.CTkLabel(
+
             self,
+
             text="Resumen del día",
-            font=("Segoe UI", 20, "bold")
+
+            font=("Segoe UI",20,"bold")
+
         ).pack(pady=(15,10))
 
-        self.texto = ctk.CTkTextbox(
+        self.frame = ctk.CTkScrollableFrame(
+
             self,
+
             width=330,
+
             height=430
+
         )
 
-        self.texto.pack(
+        self.frame.pack(
+
             fill="both",
+
             expand=True,
+
             padx=10,
+
             pady=10
+
         )
 
         self.lbl_total = ctk.CTkLabel(
+
             self,
+
             text="Total: 00:00",
+
             font=("Segoe UI",18,"bold")
+
         )
 
         self.lbl_total.pack(pady=10)
 
         self.btn_registrar = ctk.CTkButton(
+
             self,
+
             text="Registrar en Google Sheets",
+
             height=40
+
         )
 
         self.btn_registrar.pack(
+
             fill="x",
+
             padx=15,
+
             pady=(0,15)
+
         )
 
-    # ---------------------------------------------------------
+# ---------------------------------------------------------
 
     def limpiar(self):
 
@@ -72,39 +101,74 @@ class ResumenPanel(ctk.CTkFrame):
 
     # ---------------------------------------------------------
 
+    def eliminar(self, card):
+
+        if card.registro in self.registros:
+
+            self.registros.remove(card.registro)
+
+        self.refrescar()
+    # ---------------------------------------------------------
+
+        # ---------------------------------------------------------
+
     def refrescar(self):
 
-        self.texto.delete("1.0","end")
+        # Eliminar tarjetas actuales
+        for card in self.cards:
+            card.destroy()
+
+        self.cards.clear()
 
         total = 0
 
         cliente_actual = ""
 
-        for r in self.registros:
+        for registro in self.registros:
 
-            if r["cliente"] != cliente_actual:
+            # Separador por cliente
+            if registro["cliente"] != cliente_actual:
 
-                cliente_actual = r["cliente"]
+                cliente_actual = registro["cliente"]
 
-                self.texto.insert("end", f'{r["nombre"]}\n\n'
-)
+                titulo = ctk.CTkLabel(
 
-                self.texto.insert(
-                    "end",
-                    "-"*28 + "\n"
+                    self.frame,
+
+                    text=cliente_actual,
+
+                    font=("Segoe UI", 16, "bold"),
+
+                    anchor="w"
+
                 )
 
-            self.texto.insert(
-                "end",
-                f'{r["inicio"]} - {r["fin"]}\n'
+                titulo.pack(fill="x", padx=8, pady=(10, 5))
+
+            # Crear tarjeta
+            card = RegistroCard(
+
+                self.frame,
+
+                registro,
+
+                on_delete=self.eliminar
+
             )
 
-            self.texto.insert(
-                "end",
-                f'{r["actividad"]}\n\n'
+            card.pack(
+
+                fill="x",
+
+                padx=5,
+
+                pady=5
+
             )
 
-            total += r["duracion"]
+            self.cards.append(card)
+
+            total += registro["duracion"]
 
         horas = total // 60
 
