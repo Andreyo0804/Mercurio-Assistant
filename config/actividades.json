@@ -5,7 +5,7 @@
     {
       "id": "ENEL",
       "nombre": "ENEL",
-      "hora_inicio": "08:00",
+      "hora_inicio": "07:30",
       "hora_fin": "12:00",
       "color": "#F39C12",
       "icono": "⚡",
@@ -249,6 +249,28 @@
       "orden": 19,
       "activo": true
     },
+    {
+      "id": 9991,
+      "cliente": "ENEL",
+      "categoria": "JORNADA",
+      "nombre": "Descanso",
+      "descripcion": "Descanso de la jornada laboral",
+      "duracion": 15,
+      "tipo": "normal",
+      "orden": 999,
+      "activo": true
+    },
+    {
+      "id": 9992,
+      "cliente": "ENEL",
+      "categoria": "JORNADA",
+      "nombre": "Almuerzo",
+      "descripcion": "Tiempo destinado para almuerzo",
+      "duracion": 40,
+      "tipo": "normal",
+      "orden": 1000,
+      "activo": true
+    },    
     {
       "id": 20,
       "cliente": "JEP",
