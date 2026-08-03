@@ -112,6 +112,9 @@ class RegistroView(ctk.CTkFrame):
 
         self.panel_resumen = ResumenPanel(self)
 
+        self.panel_resumen.btn_eliminar.configure(
+            command=self.eliminar_ultima
+        )
         self.panel_resumen.btn_registrar.configure(
             command=self.registrar_google
         )
@@ -291,6 +294,21 @@ class RegistroView(ctk.CTkFrame):
 
             # Desmarcar la actividad
             card.seleccionada.set(False)
+
+    # ======================================================
+
+    def eliminar_ultima(self):
+
+        if not self.registros_dia:
+            return
+
+        # Eliminar la última actividad
+        self.registros_dia.pop()
+
+        # Actualizar el resumen
+        self.panel_resumen.registros = self.registros_dia.copy()
+        self.panel_resumen.refrescar()
+
     # ======================================================
     # REGISTRAR EN GOOGLE SHEETS
     # ======================================================

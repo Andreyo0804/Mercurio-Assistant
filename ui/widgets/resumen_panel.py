@@ -24,7 +24,7 @@ class ResumenPanel(ctk.CTkFrame):
         self.texto = ctk.CTkTextbox(
             self,
             width=330,
-            height=430
+            height=300
         )
 
         self.texto.pack(
@@ -46,6 +46,19 @@ class ResumenPanel(ctk.CTkFrame):
             self,
             text="Registrar en Google Sheets",
             height=40
+        )
+
+        self.btn_eliminar = ctk.CTkButton(
+            self,
+            text="🗑 Eliminar última actividad",
+            fg_color="#C0392B",
+            hover_color="#922B21"
+        )
+
+        self.btn_eliminar.pack(
+            fill="x",
+            padx=15,
+            pady=(0,10)
         )
 
         self.btn_registrar.pack(
