@@ -55,6 +55,17 @@ class ResumenPanel(ctk.CTkFrame):
             hover_color="#922B21"
         )
 
+        self.btn_editar = ctk.CTkButton(
+     self,
+     text="✏ Editar última actividad"
+)
+
+        self.btn_editar.pack(
+            fill="x",
+            padx=15,
+            pady=(0,10)
+        )
+
         self.btn_eliminar.pack(
             fill="x",
             padx=15,

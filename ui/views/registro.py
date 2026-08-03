@@ -1,5 +1,7 @@
 import customtkinter as ctk
 
+from ui.widgets.editor_texto import EditorTexto
+
 from datetime import datetime, timedelta
 
 from tkinter import messagebox
@@ -115,6 +117,10 @@ class RegistroView(ctk.CTkFrame):
         self.panel_resumen.btn_eliminar.configure(
             command=self.eliminar_ultima
         )
+        self.panel_resumen.btn_editar.configure(
+        command=self.editar_ultima
+        )
+
         self.panel_resumen.btn_registrar.configure(
             command=self.registrar_google
         )
@@ -310,6 +316,27 @@ class RegistroView(ctk.CTkFrame):
         self.panel_resumen.refrescar()
 
     # ======================================================
+    # ======================================================
+
+    def editar_ultima(self):
+
+        if not self.registros_dia:
+            return
+
+        registro = self.registros_dia[-1]
+
+        def guardar(texto):
+
+            registro["actividad"] = texto
+
+            self.panel_resumen.refrescar()
+
+        EditorTexto(
+            self,
+            registro["actividad"],
+            guardar
+        )
+
     # REGISTRAR EN GOOGLE SHEETS
     # ======================================================
 
