@@ -222,7 +222,7 @@
       "categoria": "IMAC",
       "nombre": "Desactivación de usuarios",
       "descripcion": "Desactivacion de usuarios, documentacion y cierre de ticket en Service Now",
-      "duracion": 8,
+      "duracion": 10,
       "tipo": "por_usuario",
       "orden": 17,
       "activo": true
@@ -233,7 +233,7 @@
       "categoria": "IMAC",
       "nombre": "Reset Password",
       "descripcion": "Reset password, documentacion y cierre de ticket en Service Now",
-      "duracion": 8,
+      "duracion": 10,
       "tipo": "por_usuario",
       "orden": 18,
       "activo": true
@@ -244,7 +244,7 @@
       "categoria": "IMAC",
       "nombre": "Creacion de usuarios",
       "descripcion": "Crecion de usuarios, asignacion de permisos, documentacion y cierre de ticket en Service Now",
-      "duracion": 8,
+      "duracion": 10,
       "tipo": "por_usuario",
       "orden": 19,
       "activo": true

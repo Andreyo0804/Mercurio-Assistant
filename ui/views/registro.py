@@ -292,15 +292,35 @@ class RegistroView(ctk.CTkFrame):
             card.seleccionada.set(False)
 
             # Recalcular TODOS los horarios
-        self.registros_dia = HorarioService.calcular(
-            self.registros_dia,
-            datos["hora_inicio"]
-                )
+            self.recalcular_todos()
 
-            # Actualizar el resumen
+    # ======================================================
+
+    def recalcular_todos(self):
+
+        nuevos_registros = []
+
+        for cliente in self.controller.clientes:
+
+            registros_cliente = [
+                r for r in self.registros_dia
+                if r["cliente"] == cliente["nombre"]
+            ]
+
+            if not registros_cliente:
+                continue
+
+            registros_cliente = HorarioService.calcular(
+                registros_cliente,
+                cliente["hora_inicio"]
+            )
+
+            nuevos_registros.extend(registros_cliente)
+
+        self.registros_dia = nuevos_registros
+
         self.panel_resumen.registros = self.registros_dia.copy()
-        self.panel_resumen.refrescar()
-    
+        self.panel_resumen.refrescar()    
     # ======================================================
 
     def eliminar_ultima(self):
@@ -362,14 +382,7 @@ class RegistroView(ctk.CTkFrame):
 
         # Recalcular los horarios
         
-        self.registros_dia = HorarioService.calcular(
-            self.registros_dia,
-            datos_cliente["hora_inicio"]
-        )
-        
-        # Actualizar el resumen
-        self.panel_resumen.registros = self.registros_dia.copy()
-        self.panel_resumen.refrescar()
+        self.recalcular_todos()
 
         # ======================================================
 
