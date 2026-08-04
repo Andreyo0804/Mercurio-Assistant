@@ -1,5 +1,7 @@
 import customtkinter as ctk
 
+from services.horario_service import HorarioService
+
 from ui.widgets.editor_texto import EditorTexto
 
 from datetime import datetime, timedelta
@@ -114,12 +116,13 @@ class RegistroView(ctk.CTkFrame):
 
         self.panel_resumen = ResumenPanel(self)
 
-        self.panel_resumen.btn_eliminar.configure(
-            command=self.eliminar_ultima
-        )
         self.panel_resumen.btn_editar.configure(
-        command=self.editar_ultima
-        )
+        command=self.editar_seleccionada
+    )
+
+        self.panel_resumen.btn_eliminar.configure(
+            command=self.eliminar_seleccionada
+        )   
 
         self.panel_resumen.btn_registrar.configure(
             command=self.registrar_google
@@ -324,6 +327,68 @@ class RegistroView(ctk.CTkFrame):
             return
 
         registro = self.registros_dia[-1]
+
+        def guardar(texto):
+
+            registro["actividad"] = texto
+
+            self.panel_resumen.refrescar()
+
+        EditorTexto(
+            self,
+            registro["actividad"],
+            guardar
+        )
+
+        # ======================================================
+
+    def eliminar_seleccionada(self):
+
+        indice = self.panel_resumen.indice_seleccionado()
+
+        if indice is None:
+            return
+
+        if indice < 0 or indice >= len(self.registros_dia):
+            return
+
+        # Eliminar el registro seleccionado
+        self.registros_dia.pop(indice)
+
+        # Obtener el cliente (por ahora solo hay uno, pero queda preparado)
+        cliente = self.combo_cliente.get()
+
+        datos_cliente = next(
+            c for c in self.controller.clientes
+            if c["nombre"] == cliente
+        )
+
+        # Recalcular los horarios
+        self.registros_dia = HorarioService.calcular(
+            self.registros_dia,
+            datos_cliente["hora_inicio"]
+        )
+
+        # Actualizar el resumen
+        self.panel_resumen.registros = self.registros_dia.copy()
+        self.panel_resumen.refrescar()
+
+        # ======================================================
+
+    def editar_seleccionada(self):
+
+        indice = self.panel_resumen.indice_seleccionado()
+
+        if indice is None:
+            return
+
+        if indice < 0:
+            return
+
+        if indice >= len(self.registros_dia):
+            return
+
+        registro = self.registros_dia[indice]
 
         def guardar(texto):
 
