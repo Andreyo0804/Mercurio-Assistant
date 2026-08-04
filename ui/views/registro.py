@@ -236,33 +236,21 @@ class RegistroView(ctk.CTkFrame):
                 pady=6
             )
     # ======================================================
-
     def agregar_al_resumen(self):
 
         cliente = self.combo_cliente.get()
+
+        indice_insertar = self.panel_resumen.indice_seleccionado()
 
         datos = next(
             c for c in self.controller.clientes
             if c["nombre"] == cliente
         )
 
-        hora = datetime.strptime(
-            datos["hora_inicio"],
-            "%H:%M"
-        )
-
-        # Continuar desde la última actividad del mismo cliente
-        registros_cliente = [
-            r for r in self.registros_dia
-            if r["cliente"] == cliente
-        ]
-
-        if registros_cliente:
-
-            hora = datetime.strptime(
-                registros_cliente[-1]["fin"],
-                "%H:%M"
-            )
+    #     hora = datetime.strptime(
+    #         datos["hora_inicio"],
+    #         "%H:%M"
+    # )
 
         for card in self.cards:
 
@@ -271,39 +259,48 @@ class RegistroView(ctk.CTkFrame):
 
             minutos = card.obtener_duracion()
 
-            inicio = hora
-
-            fin = inicio + timedelta(
-                minutes=minutos
-            )
-
             registro = {
 
                 "cliente": cliente,
 
-                # Nombre corto para mostrar en pantalla
                 "nombre": card.actividad.nombre,
 
-                # Descripción larga para Google Sheets
                 "actividad": card.actividad.descripcion,
 
-                "inicio": inicio.strftime("%H:%M"),
+                "inicio": "",
 
-                "fin": fin.strftime("%H:%M"),
+                "fin": "",
 
                 "duracion": minutos
 
             }
 
-            self.registros_dia.append(registro)
+            if indice_insertar is None:
 
-            self.panel_resumen.agregar(registro)
+                self.registros_dia.append(registro)
 
-            hora = fin
+            else:
 
-            # Desmarcar la actividad
+                self.registros_dia.insert(
+                    indice_insertar,
+                    registro
+                )
+
+                indice_insertar += 1
+
+             # Desmarcar la actividad
             card.seleccionada.set(False)
 
+            # Recalcular TODOS los horarios
+        self.registros_dia = HorarioService.calcular(
+            self.registros_dia,
+            datos["hora_inicio"]
+                )
+
+            # Actualizar el resumen
+        self.panel_resumen.registros = self.registros_dia.copy()
+        self.panel_resumen.refrescar()
+    
     # ======================================================
 
     def eliminar_ultima(self):
@@ -364,11 +361,12 @@ class RegistroView(ctk.CTkFrame):
         )
 
         # Recalcular los horarios
+        
         self.registros_dia = HorarioService.calcular(
             self.registros_dia,
             datos_cliente["hora_inicio"]
         )
-
+        
         # Actualizar el resumen
         self.panel_resumen.registros = self.registros_dia.copy()
         self.panel_resumen.refrescar()
